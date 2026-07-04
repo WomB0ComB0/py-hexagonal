@@ -1,0 +1,34 @@
+flask:
+  DEBUG: true
+  TESTING: false
+  SECRET_KEY: change-me-in-production
+
+db:
+  default: mysql
+
+  # Specify databases for different domain services
+  # You can specify different databases for different domain services as needed
+  examples_db: mysql  # Example service uses MySQL
+
+  # orders_db: postgresql  # Example: Order service uses PostgreSQL
+  # users_db: mysql  # Example: User service uses MySQL
+  
+  # MySQL configuration
+  mysql:
+    url: mysql+pymysql://root:mysqlroot@localhost/py_hexagonal
+    echo: false
+  
+  # PostgreSQL configuration
+  postgresql:
+    url: postgresql+psycopg2://rancho@localhost/postgres
+    echo: false
+
+redis:
+  host: localhost
+  port: 6379
+  db: 0
+  prefix: app:py_hexagonal
+
+logging:
+  level: DEBUG
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s' 
